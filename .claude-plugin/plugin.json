@@ -1,6 +1,6 @@
 {
   "name": "sous",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Every chef needs a Sous. A Cook button above the prompt box that cooks your rough idea into a master prompt, before you send it.",
   "author": { "name": "Jaime Ramiro" },
   "license": "MIT",

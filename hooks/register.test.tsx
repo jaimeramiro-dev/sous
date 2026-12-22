@@ -1,3 +1,4 @@
+import { familyOf, forModel } from './rules'
 import { expect, test } from 'claude-code/testing'
 
 const BAND = {
@@ -103,4 +104,13 @@ test('in the terminal, Enter in the comment cooks like the Cook button', async (
   expect(asked[0]).toContain('<comment>\nkeep the brand colors')
   expect(await ui.find({ key: 'undo' } as never)).toBeDefined()
   await ui.unmount()
+})
+
+test('Opus 5.6 and Sonnet 5.6 get their own notes, older models keep theirs', () => {
+  expect(familyOf('claude-opus-5-6')).toBe('opus56')
+  expect(familyOf('claude-opus-5-6[1m]')).toBe('opus56')
+  expect(familyOf('claude-sonnet-5-6')).toBe('sonnet56')
+  expect(familyOf('claude-opus-5-5')).toBe('opus')
+  expect(familyOf('claude-sonnet-5-5')).toBe('sonnet')
+  expect(forModel('claude-opus-5-6')).toContain('Claude Opus 5.6 (claude-opus-5-6)')
 })
